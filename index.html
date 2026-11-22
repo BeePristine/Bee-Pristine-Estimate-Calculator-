@@ -166,6 +166,8 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
   .date-row{grid-template-columns:1fr}
   .packing-grid{grid-template-columns:1fr}
 }
+.prompt-text{width:100%;padding:12px;border:0.5px solid #D1D5DB;border-radius:10px;font-family:'Poppins',sans-serif;font-size:13px;color:#0D1B2A;line-height:1.6;resize:vertical;background:#fff;outline:none}
+.prompt-text:focus{border-color:#2A9D8F}
 </style>
 </head>
 <body>
@@ -189,7 +191,9 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
     <button class="sub-tab-btn" onclick="switchHomeSvc('deep',this)">Deep Cleaning</button>
     <button class="sub-tab-btn" onclick="switchHomeSvc('movein',this)">Move In</button>
     <button class="sub-tab-btn" onclick="switchHomeSvc('moveout',this)">Move Out</button>
+    <button class="sub-tab-btn" onclick="showHomePrompts(this)">Prompts</button>
   </div>
+  <div id="h-calc-view">
   <div class="form-card">
     <div class="form-title">Service Details</div>
     <div class="form-grid">
@@ -281,7 +285,7 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
           <select id="h-recur-freq" onchange="updateRecurDisplay()">
             <option value="0">Select frequency</option>
             <option value="25">Weekly — 25% off</option>
-            <option value="20">Every two weeks — 20% off</option>
+            <option value="20">Bi-Weekly — 20% off</option>
             <option value="10">Monthly — 10% off</option>
           </select>
         </div>
@@ -309,6 +313,51 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
       </div>
     </div>
   </div>
+  </div><!-- /h-calc-view -->
+  <div id="h-prompts-view" style="display:none;">
+    <div class="mode-banner"><strong>Prompts.</strong> Copy any message and paste it into Thumbtack, Jobber, or a text.</div>
+    <div class="form-card">
+      <div class="form-title">Follow Up Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:110px;">Hi! Just checking in on the cleaning request you submitted, we'd still love the opportunity to help! If you have any questions or would like to get a quote or walkthrough scheduled, just let us know. Hope to hear from you soon!</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Text Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:230px;">To secure your appointment with Bee Pristine, we collect a $100 deposit through our secure booking system, Jobber.
+
+You will receive a secure link where you can safely enter your card information on file. Your card will not be charged anything beyond the agreed deposit, and the deposit goes toward your total on the day of service.
+
+Once your card is added, your booking is confirmed. Please let me know if you have any questions!
+
+Thank you,
+Bee Pristine
+832-843-1948</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Property Info Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:210px;">First and Last Name
+Email Address
+Address of property
+Any pets?  Dog/Cat
+
+Mold or limescale in any rooms?
+Broken or Fragile items in any rooms?
+High Windows or Ceiling Fans in any rooms?
+
+Are there any major call outs?</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- COMMERCIAL TAB -->
 <div class="tab-content" id="tab-commercial">
@@ -316,7 +365,9 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
     <button class="sub-tab-btn active" onclick="switchCommSvc('regular',this)">Standard Regular</button>
     <button class="sub-tab-btn" onclick="switchCommSvc('deep',this)">Deep Clean</button>
     <button class="sub-tab-btn" onclick="switchCommSvc('quarterly',this)">Quarterly Deep</button>
+    <button class="sub-tab-btn" onclick="showCommPrompts(this)">Prompts</button>
   </div>
+  <div id="c-calc-view">
   <div class="form-card">
     <div class="form-title">Space Details</div>
     <div class="form-grid">
@@ -332,7 +383,7 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
           <option value="restaurant">Restaurant / Café</option>
           <option value="gym">Gym / Fitness Center</option>
           <option value="event">Event Venue</option>
-          <option value="warehouse">Warehouse</option>
+          <option value="warehouse">Warehouse/Showroom</option>
           <option value="school_lab">School / University Lab ⚠️</option>
           <option value="med_lab">Medical / Research Lab ⚠️</option>
           <option value="chem_lab">Industrial / Chemical Lab ⚠️⚠️</option>
@@ -342,9 +393,10 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
         <select id="c-freq" onchange="resetCommPriceAndCalc()">
           <option value="0">One-time / As needed</option>
           <option value="10">Monthly — 10% off</option>
-          <option value="20">Weekly — 20% off</option>
-          <option value="22">2x per week — 22% off</option>
-          <option value="25">3x per week — 25% off</option>
+          <option value="20">Bi-Weekly — 20% off</option>
+          <option value="22">Weekly — 22% off</option>
+          <option value="25">2x per week — 25% off</option>
+          <option value="30">3x per week — 30% off</option>
         </select>
       </div>
       <div class="field"><label>Crew size</label>
@@ -357,6 +409,10 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
         </select>
       </div>
     </div>
+    <label class="extra-item" style="margin-top:12px;cursor:pointer;">
+      <input type="checkbox" id="c-firsttime" style="accent-color:#2A9D8F;width:18px;height:18px;flex-shrink:0;" onchange="resetCommPriceAndCalc()">
+      <span class="extra-label">First time cleaning (+$30) · the first visit runs about an hour longer while the crew learns the space</span>
+    </label>
     <div class="time-override-wrap" id="c-time-row" style="display:none;">
       <label>Est. hours</label>
       <input type="number" id="c-time" min="0.5" max="99" step="0.25" oninput="onCommTimeChange()" placeholder="0.00">
@@ -407,12 +463,85 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
       </div>
     </div>
   </div>
+  </div><!-- /c-calc-view -->
+  <div id="c-prompts-view" style="display:none;">
+    <div class="mode-banner"><strong>Prompts.</strong> Copy any message and paste it into Thumbtack, Jobber, or a text.</div>
+    <div class="form-card">
+      <div class="form-title">Initial Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:120px;">Hi! Thanks for reaching out about cleaning your office. For commercial spaces we do not quote a flat price by message, since an accurate quote depends on the layout, condition, and how the space is used. We price it right after a quick call and a short walkthrough. What is the best number and time to reach you? You can also call or text us at 832-843-1948.</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Follow Up Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:110px;">Hi! Just checking in on the cleaning request you submitted, we'd still love the opportunity to help! If you have any questions or would like to get a quote or walkthrough scheduled, just let us know. Hope to hear from you soon!</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Email Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:300px;">Thank you for choosing Bee Pristine! We are excited to work with you.
+
+To secure your booking, we require a $50 deposit prior to your scheduled cleaning. This deposit will be applied toward your final balance and is fully refundable if you cancel or reschedule at least 48 hours in advance.
+
+Please use the secure link below to submit your payment method so we can process your deposit and confirm your appointment.
+
+You will automatically receive a receipt via email for each transaction and can view your invoices anytime through Client Hub by clicking the button below.
+
+If you have any questions, please email us at hello@beepristine.com or give us a call at 8328431948.
+
+Thank you,
+Bee Pristine</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Text Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:220px;">To secure your appointment with Bee Pristine, we collect a 50% deposit through our secure booking system, Jobber.
+
+Please use the secure link where you can safely enter your card information on file. Your card will not be charged anything beyond the agreed deposit, and the deposit goes toward your total on the day of service.
+
+Once your card is added, your booking is confirmed. Please let me know if you have any questions!
+
+Thank you,
+Bee Pristine
+832-843-1948</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Commercial Contract Disclaimer</div>
+      <textarea class="prompt-text" readonly style="min-height:420px;">This quote is valid for 15 days from the date of issue. After 15 days, pricing is subject to change.
+A deposit of 50% of your first cleaning is required to confirm your booking. This deposit is applied toward your service balance and is due at the time of booking. Your deposit is fully refundable if you cancel or reschedule at least 48 hours before your scheduled cleaning. Cancellations made less than 48 hours before the scheduled service will result in forfeiture of the deposit.
+Payment of the remaining balance is due on the day the service is completed. For clients with multiple properties or service sites, payment is due upon completion of each property or service site, not at the end of the overall project.
+If a payment is returned or declined for insufficient funds, a $40.00 service fee will be applied to retry the payment.
+Any time spent beyond the quoted service duration will be billed at $55.00 per hour and will be reflected on your final invoice.
+A final walkthrough is completed with the client or an on site representative before our team leaves the property. It is the client’s responsibility to inspect all work during this walkthrough, and the signature confirms that the service has been reviewed and accepted as complete and satisfactory. Any concerns must be raised during the walkthrough so they can be addressed on site. Once the completion form is signed, the service is considered approved, and complaints regarding the work performed cannot be raised after sign off.
+For first time recurring clients, an advance toward the second cleaning is due at the time the remaining balance for the first cleaning is paid. For weekly and biweekly clients, this advance is 50% of the second cleaning. For monthly clients, this advance is 25% of the second cleaning. This advance is applied toward the cost of your second cleaning.
+For ongoing recurring service, the remaining balance after the initial recurring payment is charged in full prior to each scheduled visit to secure your place on our calendar.
+Access to the property, including keys, entry codes, or other arrangements, is the client’s responsibility to provide. If our team is unable to access the property at the scheduled time, the visit may be treated as a cancellation without notice.
+By accepting this quote, you acknowledge and agree to the terms stated above.</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- APARTMENT BUILDING TAB -->
 <div class="tab-content" id="tab-apartment">
   <div class="sub-tab-bar">
     <button class="sub-tab-btn active" onclick="switchAptSvc('turnover',this)">Unit Turnovers</button>
     <button class="sub-tab-btn" onclick="switchAptSvc('common',this)">Common Areas</button>
+    <button class="sub-tab-btn" onclick="switchAptSvc('prompts',this)">Prompts</button>
   </div>
   <div id="apt-sub-turnover">
   <div class="form-card">
@@ -484,9 +613,10 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
           <select id="ca-freq" onchange="calcAptCA()">
             <option value="0">One-time / As needed</option>
             <option value="10">Monthly — 10% off</option>
-            <option value="20">Weekly — 20% off</option>
-            <option value="22">2x per week — 22% off</option>
-            <option value="25">3x per week — 25% off</option>
+            <option value="20">Bi-Weekly — 20% off</option>
+            <option value="22">Weekly — 22% off</option>
+            <option value="25">2x per week — 25% off</option>
+            <option value="30">3x per week — 30% off</option>
           </select>
         </div>
         <div class="field"><label>Crew size</label>
@@ -522,9 +652,85 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
       </div>
     </div>
   </div>
+  <div id="apt-sub-prompts" style="display:none;">
+    <div class="mode-banner"><strong>Prompts.</strong> Copy any message and paste it into Thumbtack, Jobber, or a text.</div>
+    <div class="form-card">
+      <div class="form-title">Initial Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:120px;">Hi! Thanks for reaching out about cleaning your office. For commercial spaces we do not quote a flat price by message, since an accurate quote depends on the layout, condition, and how the space is used. We price it right after a quick call and a short walkthrough. What is the best number and time to reach you? You can also call or text us at 832-843-1948.</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Follow Up Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:110px;">Hi! Just checking in on the cleaning request you submitted, we'd still love the opportunity to help! If you have any questions or would like to get a quote or walkthrough scheduled, just let us know. Hope to hear from you soon!</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Email Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:300px;">Thank you for choosing Bee Pristine! We are excited to work with you.
+
+To secure your booking, we require a $50 deposit prior to your scheduled cleaning. This deposit will be applied toward your final balance and is fully refundable if you cancel or reschedule at least 48 hours in advance.
+
+Please use the secure link below to submit your payment method so we can process your deposit and confirm your appointment.
+
+You will automatically receive a receipt via email for each transaction and can view your invoices anytime through Client Hub by clicking the button below.
+
+If you have any questions, please email us at hello@beepristine.com or give us a call at 8328431948.
+
+Thank you,
+Bee Pristine</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Text Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:220px;">To secure your appointment with Bee Pristine, we collect a 50% deposit through our secure booking system, Jobber.
+
+Please use the secure link where you can safely enter your card information on file. Your card will not be charged anything beyond the agreed deposit, and the deposit goes toward your total on the day of service.
+
+Once your card is added, your booking is confirmed. Please let me know if you have any questions!
+
+Thank you,
+Bee Pristine
+832-843-1948</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Commercial Contract Disclaimer</div>
+      <textarea class="prompt-text" readonly style="min-height:420px;">This quote is valid for 15 days from the date of issue. After 15 days, pricing is subject to change.
+A deposit of 50% of your first cleaning is required to confirm your booking. This deposit is applied toward your service balance and is due at the time of booking. Your deposit is fully refundable if you cancel or reschedule at least 48 hours before your scheduled cleaning. Cancellations made less than 48 hours before the scheduled service will result in forfeiture of the deposit.
+Payment of the remaining balance is due on the day the service is completed. For clients with multiple properties or service sites, payment is due upon completion of each property or service site, not at the end of the overall project.
+If a payment is returned or declined for insufficient funds, a $40.00 service fee will be applied to retry the payment.
+Any time spent beyond the quoted service duration will be billed at $55.00 per hour and will be reflected on your final invoice.
+A final walkthrough is completed with the client or an on site representative before our team leaves the property. It is the client’s responsibility to inspect all work during this walkthrough, and the signature confirms that the service has been reviewed and accepted as complete and satisfactory. Any concerns must be raised during the walkthrough so they can be addressed on site. Once the completion form is signed, the service is considered approved, and complaints regarding the work performed cannot be raised after sign off.
+For first time recurring clients, an advance toward the second cleaning is due at the time the remaining balance for the first cleaning is paid. For weekly and biweekly clients, this advance is 50% of the second cleaning. For monthly clients, this advance is 25% of the second cleaning. This advance is applied toward the cost of your second cleaning.
+For ongoing recurring service, the remaining balance after the initial recurring payment is charged in full prior to each scheduled visit to secure your place on our calendar.
+Access to the property, including keys, entry codes, or other arrangements, is the client’s responsibility to provide. If our team is unable to access the property at the scheduled time, the visit may be treated as a cancellation without notice.
+By accepting this quote, you acknowledge and agree to the terms stated above.</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- SMALL EVENT TAB -->
 <div class="tab-content" id="tab-smallevent">
+  <div class="sub-tab-bar">
+    <button class="sub-tab-btn active" onclick="showEventCalc('se','smallevent',this)">Estimate</button>
+    <button class="sub-tab-btn" onclick="showEventPrompts('se','smallevent',this)">Prompts</button>
+  </div>
+  <div id="se-calc-view">
   <div class="form-card">
     <div class="form-title">Small Event Details — $75.00/hr · 2hr minimum</div>
     <div class="mode-banner"><strong>Hourly rate service.</strong> Small Event Cleaning is for gatherings up to 10 to 12 guests. Enter your estimated hours.</div>
@@ -537,9 +743,39 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
   <div class="form-card"><div class="form-title">Extras</div><div class="extras-grid" id="se-extras-grid"></div></div>
   <div class="form-card" id="se-labor-card"><div class="form-title">Labor Rate Per Cleaner</div><div id="se-labor-grid" class="labor-grid"></div><div style="margin-top:8px;font-size:11px;color:#9CA3AF;">Edit each cleaner individually.</div></div>
   <div id="se-output"><div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Fill in the details above to generate your small event estimate</div></div>
+  </div><!-- /se-calc-view -->
+  <div id="se-prompts-view" style="display:none;">
+    <div class="mode-banner"><strong>Prompts.</strong> Copy any message and paste it into Thumbtack, Jobber, or a text.</div>
+    <div class="form-card">
+      <div class="form-title">Follow Up Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:110px;">Hi! Just checking in on the cleaning request you submitted, we'd still love the opportunity to help! If you have any questions or would like to get a quote or walkthrough scheduled, just let us know. Hope to hear from you soon!</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Text Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:180px;">To secure your appointment with Bee Pristine, we collect a $100 deposit through our secure booking system, Jobber.
+You will receive a secure link where you can safely enter your card information on file. Your card will not be charged anything beyond the agreed deposit, and the deposit goes toward your total on the day of service.
+Once your card is added, your booking is confirmed. Please let me know if you have any questions!
+Thank you,
+Bee Pristine
+832-843-1948</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+  </div>
 </div>
 <!-- MEDIUM EVENT TAB -->
 <div class="tab-content" id="tab-mediumevent">
+  <div class="sub-tab-bar">
+    <button class="sub-tab-btn active" onclick="showEventCalc('me','mediumevent',this)">Estimate</button>
+    <button class="sub-tab-btn" onclick="showEventPrompts('me','mediumevent',this)">Prompts</button>
+  </div>
+  <div id="me-calc-view">
   <div class="form-card">
     <div class="form-title">Medium Event Details — $255.00 base · 2 cleaners included</div>
     <div class="mode-banner"><strong>Medium Event Cleaning</strong> is for gatherings of 13 to 30 guests. Base price includes 2 professional cleaners. Add parameters and extras below.</div>
@@ -561,6 +797,31 @@ input[type=number]:focus,select:focus,input[type=date]:focus,input[type=text]:fo
   <div class="form-card"><div class="form-title">Extras</div><div class="extras-grid" id="me-extras-grid"></div></div>
   <div class="form-card" id="me-labor-card"><div class="form-title">Labor Rate Per Cleaner</div><div id="me-labor-grid" class="labor-grid"></div><div style="margin-top:8px;font-size:11px;color:#9CA3AF;">Edit each cleaner individually.</div></div>
   <div id="me-output"><div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Fill in the details above to generate your medium event estimate</div></div>
+  </div><!-- /me-calc-view -->
+  <div id="me-prompts-view" style="display:none;">
+    <div class="mode-banner"><strong>Prompts.</strong> Copy any message and paste it into Thumbtack, Jobber, or a text.</div>
+    <div class="form-card">
+      <div class="form-title">Follow Up Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:110px;">Hi! Just checking in on the cleaning request you submitted, we'd still love the opportunity to help! If you have any questions or would like to get a quote or walkthrough scheduled, just let us know. Hope to hear from you soon!</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Deposit Text Prompt</div>
+      <textarea class="prompt-text" readonly style="min-height:180px;">To secure your appointment with Bee Pristine, we collect a $100 deposit through our secure booking system, Jobber.
+You will receive a secure link where you can safely enter your card information on file. Your card will not be charged anything beyond the agreed deposit, and the deposit goes toward your total on the day of service.
+Once your card is added, your booking is confirmed. Please let me know if you have any questions!
+Thank you,
+Bee Pristine
+832-843-1948</textarea>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+        <button class="apply-btn" onclick="copyPrompt(this)">📋 Copy</button>
+        <span class="prompt-copied" style="display:none;font-size:12px;color:#0F6E56;font-weight:500;">Copied!</span>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="footer">
   <strong>Bee Pristine</strong> &nbsp;·&nbsp; 832-843-1948 &nbsp;·&nbsp; hello@beepristine.com &nbsp;·&nbsp; Houston, TX
@@ -788,6 +1049,7 @@ function resetHomeExtras(){
 }
 function switchHomeSvc(sv,btn){
   hSvc=sv;
+  {const _cv=document.getElementById('h-calc-view');if(_cv)_cv.style.display='block';const _pv=document.getElementById('h-prompts-view');if(_pv)_pv.style.display='none';}
   document.querySelectorAll('#tab-home .sub-tab-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   const svc=H_SVC[sv];
@@ -988,6 +1250,39 @@ function copyHomeMessage(){
     ta.select();document.execCommand('copy');showCopied();
   }
 }
+function showHomePrompts(btn){
+  document.querySelectorAll('#tab-home .sub-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cv=document.getElementById('h-calc-view');if(cv)cv.style.display='none';
+  const pv=document.getElementById('h-prompts-view');if(pv)pv.style.display='block';
+}
+function showCommPrompts(btn){
+  document.querySelectorAll('#tab-commercial .sub-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cv=document.getElementById('c-calc-view');if(cv)cv.style.display='none';
+  const pv=document.getElementById('c-prompts-view');if(pv)pv.style.display='block';
+}
+function showEventPrompts(prefix,tab,btn){
+  document.querySelectorAll('#tab-'+tab+' .sub-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cv=document.getElementById(prefix+'-calc-view');if(cv)cv.style.display='none';
+  const pv=document.getElementById(prefix+'-prompts-view');if(pv)pv.style.display='block';
+}
+function showEventCalc(prefix,tab,btn){
+  document.querySelectorAll('#tab-'+tab+' .sub-tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cv=document.getElementById(prefix+'-calc-view');if(cv)cv.style.display='block';
+  const pv=document.getElementById(prefix+'-prompts-view');if(pv)pv.style.display='none';
+}
+function copyPrompt(btn){
+  const card=btn.closest('.form-card');if(!card)return;
+  const ta=card.querySelector('.prompt-text');if(!ta)return;
+  const cp=card.querySelector('.prompt-copied');
+  const showCopied=()=>{if(cp){cp.style.display='inline';setTimeout(()=>{cp.style.display='none';},2000);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(showCopied).catch(()=>{ta.select();document.execCommand('copy');showCopied();});
+  } else {ta.select();document.execCommand('copy');showCopied();}
+}
 function applyHomeDiscount(){const code=document.getElementById('h-disc-code').value.trim(),pct=parseFloat(document.getElementById('h-disc-pct').value);if(!code){alert('Please enter a discount code name.');return;}if(!pct||pct<=0||pct>100){alert('Please enter a valid percentage.');return;}hDiscCode=code;hDiscPct=pct;hManualPrice=null;document.getElementById('h-disc-applied').style.display='flex';document.getElementById('h-disc-text').textContent=code+' ('+pct+'% off)';calcHome();}
 function removeHomeDiscount(){hDiscCode=null;hDiscPct=0;hManualPrice=null;const dc=document.getElementById('h-disc-code');if(dc)dc.value='';const dp=document.getElementById('h-disc-pct');if(dp)dp.value='';const da=document.getElementById('h-disc-applied');if(da)da.style.display='none';calcHome();}
 function onHomePriceOverride(v){const val=parseFloat(v);hManualPrice=(!isNaN(val)&&val>=0)?val:null;updateHomeTax();}
@@ -1076,8 +1371,8 @@ function calcHome(){
 // ── COMMERCIAL CALCULATOR ──
 const C_RATES={office:{regular:.15,deep:.25,quarterly:.22,min:{regular:150,deep:250,quarterly:220},freq:"Weekly / Biweekly",cert:false},medical:{regular:.25,deep:.40,quarterly:.35,min:{regular:200,deep:350,quarterly:300},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},dental:{regular:.27,deep:.44,quarterly:.38,min:{regular:200,deep:350,quarterly:300},freq:"Daily / Weekly",cert:false},retail:{regular:.15,deep:.25,quarterly:.22,min:{regular:150,deep:250,quarterly:220},freq:"Daily / Weekly",cert:false},restaurant:{regular:.20,deep:.32,quarterly:.28,min:{regular:175,deep:300,quarterly:260},freq:"Daily",cert:false},gym:{regular:.18,deep:.28,quarterly:.25,min:{regular:175,deep:275,quarterly:240},freq:"Daily / Weekly",cert:false},event:{regular:.20,deep:.32,quarterly:.28,min:{regular:200,deep:300,quarterly:260},freq:"Per event",cert:false},warehouse:{regular:.13,deep:.21,quarterly:.18,min:{regular:150,deep:200,quarterly:180},freq:"Weekly / Monthly",cert:false},school_lab:{regular:.28,deep:.45,quarterly:.38,min:{regular:250,deep:400,quarterly:340},freq:"Weekly",cert:"OSHA 10 required"},med_lab:{regular:.38,deep:.60,quarterly:.52,min:{regular:350,deep:550,quarterly:470},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},chem_lab:{regular:.50,deep:.75,quarterly:.65,min:{regular:450,deep:700,quarterly:600},freq:"Weekly",cert:"OSHA 10 + HAZMAT Awareness required"}};
 const C_TIME={regular:{1:2.5,2:1.5,3:1.0},deep:{1:4.5,2:2.8,3:1.9},quarterly:{1:3.5,2:2.2,3:1.5}};
-const VISITS_PM={10:1,20:4,22:8,25:12};
-const FREQ_SHORT={10:"monthly",20:"weekly",22:"2x/week",25:"3x/week"};
+const VISITS_PM={10:1,20:2,22:4,25:8,30:12};
+const FREQ_SHORT={10:"monthly",20:"biweekly",22:"weekly",25:"2x/week",30:"3x/week"};
 const C_OFFICE_PARAMS={privateoffice:{label:"Private Office",price:45,time:0.75},conf:{label:"Conference Room",price:60,time:1.0},kitchen:{label:"Kitchen/Breakroom",price:50,time:1.0},stdbath:{label:"Standard Bathroom",price:55,time:0.75},multibath:{label:"Multi User Bathroom",price:90,time:1.5},lobby:{label:"Reception/Lobby",price:50,time:1.0}};
 const C_EXTRAS=[{id:"c_carpet",label:"Carpet Cleaning",price:40,time:0.58,qty:true},{id:"c_fridge",label:"Refrigerator",price:40,time:0.75},{id:"c_singleoven",label:"Single Oven Cleaning",price:50,time:1.0},{id:"c_venetian",label:"Venetian Blinds (per window)",price:35,time:0.67,qty:true},{id:"c_pickhang",label:"Picture Hanging",price:30,time:0.5,qty:true},{id:"c_org",label:"Organizational Help",price:40,time:1.0},{id:"c_offwin",label:"Office Window Cleaning (per window)",price:5,time:0.33,qty:true}];
 const C_MESSAGES={
@@ -1135,6 +1430,7 @@ We look forward to hearing from you! 🐝`,
 let cSvc='regular',cAutoTime=0,cManualTime=null,cAutoPrice=0,cManualPrice=null,cLastCost=0,cDisplayHrs=0,cDisplayHrs2=0,cAutoPrice2=0;
 function switchCommSvc(sv,btn){
   cSvc=sv;
+  {const _cv=document.getElementById('c-calc-view');if(_cv)_cv.style.display='block';const _pv=document.getElementById('c-prompts-view');if(_pv)_pv.style.display='none';}
   document.querySelectorAll('#tab-commercial .sub-tab-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('c-room-card').style.display='block';
@@ -1242,7 +1538,7 @@ function updateCommTax(){const dp=cManualPrice!==null?cManualPrice:cAutoPrice,t=
 function cStaff(sq){return sq<1500?1:sq<3000?2:3}
 function resetCommPriceAndCalc(){cManualPrice=null;calcComm();}
 function recalcCommKeepPrice(){const saved=cManualPrice;calcComm();if(saved!==null){cManualPrice=saved;const el=document.getElementById('c-price-override');if(el)el.value=saved.toFixed(2);updateCommTax();}}
-function calcComm(){const sq=parseFloat(document.getElementById('c-sqft').value)||0;const sq2Raw=parseFloat((document.getElementById('c-sqft-to')||{value:''}).value);const sq2=(!isNaN(sq2Raw)&&sq2Raw>0)?sq2Raw:0;const hasRange=sq>0&&sq2>0&&sq2!==sq;const sp=document.getElementById('c-space').value;const sv=cSvc;const freqDisc=parseInt(document.getElementById('c-freq').value)||0;const freqLabel={0:"One-time",10:"Monthly (10% off)",20:"Weekly (20% off)",22:"2x/week (22% off)",25:"3x/week (25% off)"}[freqDisc];const out=document.getElementById('c-output');const pChk=['privateoffice','conf','kitchen','stdbath','multibath','lobby'];const hasParams=pChk.some(k=>parseInt((document.getElementById('c-'+k)||{value:'0'}).value)>0);const hasExtras=C_EXTRAS.some(e=>{if(e.qty)return parseInt((document.getElementById('c-qty-'+e.id)||{textContent:'0'}).textContent)>0;const cb=document.getElementById('c-ex-'+e.id);return cb&&cb.checked;});const canCalcNoSqft=sp&&(hasParams||hasExtras);if(!sp){out.innerHTML='<div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Select a space type to get started.</div>';return;}if(!sq&&!canCalcNoSqft){out.innerHTML='<div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Enter square footage, or add office parameters to generate your estimate without sq ft.</div>';return;}const r=C_RATES[sp],rate=r[sv],minC=r.min[sv];const crewOverride=document.getElementById('c-crew').value;const autoStaff=sq>0?cStaff(sq):1;const s=crewOverride!=='auto'?parseInt(crewOverride):autoStaff;const raw=sq>0?sq*rate:0;const basePrice=sq>0?Math.max(raw,minC):0;const isMin=sq>0&&raw<minC;const sqftPrice=basePrice;const tRow=document.getElementById('c-time-row'),tEl=document.getElementById('c-time');if(tRow)tRow.style.display='flex';buildLaborInputs(s,'c','recalcCommKeepPrice');const {combined:combinedRate,details:laborDetails}=getLaborRates(s,'c');let extSub=0,extTime=0;const extLines=[];C_EXTRAS.forEach(e=>{if(e.qty){const qty=parseInt((document.getElementById('c-qty-'+e.id)||{textContent:'0'}).textContent)||0;if(qty>0){extSub+=e.price*qty;extTime+=e.time*qty;extLines.push({...e,qty,totalPrice:e.price*qty});}}else{const cb=document.getElementById('c-ex-'+e.id),item=document.getElementById('c-item-'+e.id);if(cb&&cb.checked){extSub+=e.price;extTime+=e.time;extLines.push({...e,qty:1,totalPrice:e.price});if(item)item.classList.add('selected');}else if(item)item.classList.remove('selected');}});let paramSub=0,paramTime=0;const paramLines=[];const pKeys=['privateoffice','conf','kitchen','stdbath','multibath','lobby'];pKeys.forEach(k=>{const count=parseInt((document.getElementById('c-'+k)||{value:'0'}).value)||0;if(count>0){const pp=C_OFFICE_PARAMS[k].price*count,pt=C_OFFICE_PARAMS[k].time*count;paramSub+=pp;paramTime+=pt;paramLines.push({label:C_OFFICE_PARAMS[k].label,count,price:pp});}});const sqftTime=sq>0?(sq/1000)*(C_TIME[sv][Math.min(s,3)]||C_TIME[sv][3]):0;cAutoTime=sqftTime+(paramTime+extTime)/s;if(tEl&&cManualTime===null)tEl.value=cAutoTime.toFixed(2);const hrs=cManualTime!==null?cManualTime:cAutoTime;const adjHrs=hrs;const laborCost=combinedRate*adjHrs;const supplies=sq>0?Math.round(sq*0.003+10):10;const preTotalPrice=sqftPrice+paramSub+extSub;const discAmt=freqDisc>0?Math.round(preTotalPrice*(freqDisc/100)):0;const totalPrice=preTotalPrice-discAmt;if(totalPrice<=0){out.innerHTML='<div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Add office parameters or extras to generate your estimate.</div>';return;}const totalCost=laborCost+supplies;
+function calcComm(){const sq=parseFloat(document.getElementById('c-sqft').value)||0;const sq2Raw=parseFloat((document.getElementById('c-sqft-to')||{value:''}).value);const sq2=(!isNaN(sq2Raw)&&sq2Raw>0)?sq2Raw:0;const hasRange=sq>0&&sq2>0&&sq2!==sq;const sp=document.getElementById('c-space').value;const sv=cSvc;const freqDisc=parseInt(document.getElementById('c-freq').value)||0;const freqLabel={0:"One-time",10:"Monthly (10% off)",20:"Bi-Weekly (20% off)",22:"Weekly (22% off)",25:"2x/week (25% off)",30:"3x/week (30% off)"}[freqDisc];const out=document.getElementById('c-output');const pChk=['privateoffice','conf','kitchen','stdbath','multibath','lobby'];const hasParams=pChk.some(k=>parseInt((document.getElementById('c-'+k)||{value:'0'}).value)>0);const hasExtras=C_EXTRAS.some(e=>{if(e.qty)return parseInt((document.getElementById('c-qty-'+e.id)||{textContent:'0'}).textContent)>0;const cb=document.getElementById('c-ex-'+e.id);return cb&&cb.checked;});const canCalcNoSqft=sp&&(hasParams||hasExtras);if(!sp){out.innerHTML='<div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Select a space type to get started.</div>';return;}if(!sq&&!canCalcNoSqft){out.innerHTML='<div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Enter square footage, or add office parameters to generate your estimate without sq ft.</div>';return;}const r=C_RATES[sp],rate=r[sv],minC=r.min[sv];const crewOverride=document.getElementById('c-crew').value;const autoStaff=sq>0?cStaff(sq):1;const s=crewOverride!=='auto'?parseInt(crewOverride):autoStaff;const raw=sq>0?sq*rate:0;const basePrice=sq>0?Math.max(raw,minC):0;const isMin=sq>0&&raw<minC;const sqftPrice=basePrice;const tRow=document.getElementById('c-time-row'),tEl=document.getElementById('c-time');if(tRow)tRow.style.display='flex';buildLaborInputs(s,'c','recalcCommKeepPrice');const {combined:combinedRate,details:laborDetails}=getLaborRates(s,'c');let extSub=0,extTime=0;const extLines=[];C_EXTRAS.forEach(e=>{if(e.qty){const qty=parseInt((document.getElementById('c-qty-'+e.id)||{textContent:'0'}).textContent)||0;if(qty>0){extSub+=e.price*qty;extTime+=e.time*qty;extLines.push({...e,qty,totalPrice:e.price*qty});}}else{const cb=document.getElementById('c-ex-'+e.id),item=document.getElementById('c-item-'+e.id);if(cb&&cb.checked){extSub+=e.price;extTime+=e.time;extLines.push({...e,qty:1,totalPrice:e.price});if(item)item.classList.add('selected');}else if(item)item.classList.remove('selected');}});let paramSub=0,paramTime=0;const paramLines=[];const pKeys=['privateoffice','conf','kitchen','stdbath','multibath','lobby'];pKeys.forEach(k=>{const count=parseInt((document.getElementById('c-'+k)||{value:'0'}).value)||0;if(count>0){const pp=C_OFFICE_PARAMS[k].price*count,pt=C_OFFICE_PARAMS[k].time*count;paramSub+=pp;paramTime+=pt;paramLines.push({label:C_OFFICE_PARAMS[k].label,count,price:pp});}});const sqftTime=sq>0?(sq/1000)*(C_TIME[sv][Math.min(s,3)]||C_TIME[sv][3]):0;cAutoTime=sqftTime+(paramTime+extTime)/s;if(tEl&&cManualTime===null)tEl.value=cAutoTime.toFixed(2);const hrs=cManualTime!==null?cManualTime:cAutoTime;const adjHrs=hrs;const laborCost=combinedRate*adjHrs;const supplies=sq>0?Math.round(sq*0.003+10):10;const preTotalPrice=sqftPrice+paramSub+extSub;const discAmt=freqDisc>0?Math.round(preTotalPrice*(freqDisc/100)):0;const firstOn=!!(document.getElementById('c-firsttime')&&document.getElementById('c-firsttime').checked);const firstTime=firstOn?30:0;const firstHr=firstOn?1:0;const totalPrice=preTotalPrice-discAmt;if(totalPrice<=0){out.innerHTML='<div class="placeholder"><span style="font-size:32px;display:block;margin-bottom:10px">🐝</span>Add office parameters or extras to generate your estimate.</div>';return;}const totalCost=laborCost+supplies;
 // Second column: an independent, non-overridable preview of the OTHER end of the sq ft range, if one was entered.
 let totalPrice2=0,profit2=0,margin2=0,hrs2=0;
 if(hasRange){
@@ -1261,9 +1557,9 @@ if(hasRange){
   margin2=totalPrice2>0?Math.round((profit2/totalPrice2)*100):0;
 }
 cAutoPrice=totalPrice;cLastCost=totalCost;cDisplayHrs=adjHrs;cDisplayHrs2=hrs2;cAutoPrice2=totalPrice2;fillCommMsgFromCalc();const dp=cManualPrice!==null?cManualPrice:totalPrice;const taxAmt=dp*TAX,priceWithTax=dp+taxAmt;const profit=dp-totalCost,margin=dp>0?Math.round((profit/dp)*100):0;const spLabel=document.getElementById('c-space').options[document.getElementById('c-space').selectedIndex].text;const staffLabel=s===1?"1 cleaner":s+" cleaners";const svLabel={regular:"Standard Regular",deep:"Deep Clean",quarterly:"Quarterly Deep"}[sv];const titleLine=sq>0?`${svLabel} — ${sq.toLocaleString()} sq ft · ${spLabel}`:`${svLabel} — ${spLabel} (parameters based)`;const freqShort=FREQ_SHORT[freqDisc],visits=VISITS_PM[freqDisc];let contractHtml='';if(freqDisc>0&&visits){const contractPrice=cManualPrice!==null?cManualPrice:totalPrice;const contractProfit=contractPrice-totalCost;const mRev=contractPrice*visits,mPro=contractProfit*visits,aRev=mRev*12,aPro=mPro*12;const todayISO=new Date().toISOString().split('T')[0];const endD=new Date();endD.setFullYear(endD.getFullYear()+1);const endISO=endD.toISOString().split('T')[0];contractHtml=`<div class="contract-card"><div class="contract-header"><div class="contract-header-title">Contract value — ${freqShort}</div><div class="contract-header-badge">${visits===1?'1 visit/month':visits+' visits/month'}</div></div><div class="date-row"><div class="date-field"><span class="date-label">Contract start</span><input type="date" id="c-cstart" value="${todayISO}"></div><div class="date-field"><span class="date-label">Contract end</span><input type="date" id="c-cend" value="${endISO}"></div></div><div class="contract-grid"><div class="contract-metric"><div class="contract-metric-label">Per visit</div><div class="contract-metric-val teal">${fmt(contractPrice)}</div><div class="contract-metric-sub">${fmt(contractProfit)} profit</div></div><div class="contract-metric"><div class="contract-metric-label">Monthly</div><div class="contract-metric-val teal">${fmt(mRev)}</div><div class="contract-metric-sub">${fmt(mPro)} profit</div></div><div class="contract-metric"><div class="contract-metric-label">Annual</div><div class="contract-metric-val green">${fmt(aRev)}</div><div class="contract-metric-sub">${fmt(aPro)} profit</div></div></div><div class="contract-row"><span class="dl">Monthly revenue</span><span class="dv green">${fmt(mRev)}</span></div><div class="contract-row"><span class="dl">Annual revenue</span><span class="dv green">${fmt(aRev)}</span></div><div class="contract-row highlight"><span class="dl">Annual profit</span><span class="dv">${fmt(aPro)}</span></div></div>`;}
-const resultBlock=hasRange?`<div class="dual-result-wrap"><div class="dual-result-col"><div class="dual-result-label">${sq.toLocaleString()} sq ft</div><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal" id="c-metric-quote">${fmt(dp)}</div><div class="metric-note" id="c-metric-tax">+ $${taxAmt.toFixed(2)} tax = ${fmt(priceWithTax)}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(adjHrs)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin>=40?'teal':'amber'}" id="c-metric-profit">${fmt(profit)}</div><div class="metric-note" id="c-metric-margin">${margin}% margin</div></div></div><div class="dual-result-col"><div class="dual-result-label">${sq2.toLocaleString()} sq ft</div><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal">${fmt(totalPrice2)}</div><div class="metric-note">+ $${(totalPrice2*TAX).toFixed(2)} tax = ${fmt(totalPrice2*(1+TAX))}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(hrs2)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin2>=40?'teal':'amber'}">${fmt(profit2)}</div><div class="metric-note">${margin2}% margin</div></div></div></div>`:`<div class="result-grid"><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal" id="c-metric-quote">${fmt(dp)}</div><div class="metric-note" id="c-metric-tax">+ $${taxAmt.toFixed(2)} tax = ${fmt(priceWithTax)}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(adjHrs)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin>=40?'teal':'amber'}" id="c-metric-profit">${fmt(profit)}</div><div class="metric-note" id="c-metric-margin">${margin}% margin</div></div></div>`;
+const ftP=dp+firstTime,ftH=adjHrs+firstHr,ftTax=ftP*TAX,ftCost2=totalCost+combinedRate*firstHr,ftProf=ftP-ftCost2,ftMarg=ftP>0?Math.round(ftProf/ftP*100):0;const resultBlock=hasRange?`<div class="dual-result-wrap"><div class="dual-result-col"><div class="dual-result-label">${sq.toLocaleString()} sq ft</div><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal" id="c-metric-quote">${fmt(dp)}</div><div class="metric-note" id="c-metric-tax">+ $${taxAmt.toFixed(2)} tax = ${fmt(priceWithTax)}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(adjHrs)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin>=40?'teal':'amber'}" id="c-metric-profit">${fmt(profit)}</div><div class="metric-note" id="c-metric-margin">${margin}% margin</div></div></div><div class="dual-result-col"><div class="dual-result-label">${sq2.toLocaleString()} sq ft</div><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal">${fmt(totalPrice2)}</div><div class="metric-note">+ $${(totalPrice2*TAX).toFixed(2)} tax = ${fmt(totalPrice2*(1+TAX))}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(hrs2)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin2>=40?'teal':'amber'}">${fmt(profit2)}</div><div class="metric-note">${margin2}% margin</div></div></div></div>`:firstOn?`<div class="dual-result-wrap"><div class="dual-result-col"><div class="dual-result-label">First visit (one time)</div><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal">${fmt(ftP)}</div><div class="metric-note">+ $${ftTax.toFixed(2)} tax = ${fmt(ftP+ftTax)}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(ftH)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${ftMarg>=40?'teal':'amber'}">${fmt(ftProf)}</div><div class="metric-note">${ftMarg}% margin</div></div></div><div class="dual-result-col"><div class="dual-result-label">Recurring · ${freqLabel}</div><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal" id="c-metric-quote">${fmt(dp)}</div><div class="metric-note" id="c-metric-tax">+ $${taxAmt.toFixed(2)} tax = ${fmt(priceWithTax)}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(adjHrs)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin>=40?'teal':'amber'}" id="c-metric-profit">${fmt(profit)}</div><div class="metric-note" id="c-metric-margin">${margin}% margin</div></div></div></div>`:`<div class="result-grid"><div class="metric"><div class="metric-label">Estimated price</div><div class="metric-val teal" id="c-metric-quote">${fmt(dp)}</div><div class="metric-note" id="c-metric-tax">+ $${taxAmt.toFixed(2)} tax = ${fmt(priceWithTax)}</div></div><div class="metric"><div class="metric-label">Estimated time</div><div class="metric-val">${fmtTime(adjHrs)}</div><div class="metric-note">${staffLabel}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin>=40?'teal':'amber'}" id="c-metric-profit">${fmt(profit)}</div><div class="metric-note" id="c-metric-margin">${margin}% margin</div></div></div>`;
 out.innerHTML=`${resultBlock}<div class="detail-card"><div class="detail-title">${titleLine}</div>${sq>0?`<div class="detail-row"><span class="dl">Rate per sq ft</span><span class="dv">$${rate.toFixed(2)}/sq ft</span></div><div class="detail-row"><span class="dl">Base price</span><span class="dv">${fmt(sqftPrice)}</span></div>`:''}${isMin&&sq>0?`<div class="detail-row"><span class="dl">Minimum charge applied</span><span class="dv amber">${fmt(sqftPrice)}</span></div>`:''}${freqDisc>0&&discAmt>0?`<div class="detail-row"><span class="dl">Frequency discount (${freqLabel})</span><span class="dv" style="color:#0F6E56">− ${fmt(discAmt)}</span></div>`:''}${paramLines.length>0?`<div class="divider"></div>${paramLines.map(p=>`<div class="detail-row"><span class="dl">${p.label} (${p.count})</span><span class="dv">+${fmt(p.price)}</span></div>`).join('')}`:''}${extLines.length>0?`<div class="divider"></div>${extLines.map(e=>`<div class="detail-row"><span class="dl">${e.label}${e.qty>1?' ('+e.qty+')':''}</span><span class="dv">+${fmt(e.totalPrice)}</span></div>`).join('')}`:''}
-<div class="divider"></div><div class="detail-row"><span class="dl">Calculated price</span><span class="dv green" style="font-size:14px">${fmt(totalPrice)}</span></div>${buildEditPrice(dp,'onCommPriceOverride','resetCommPrice','c-price-override')}${buildTaxSection(dp,'c-tax-before','c-tax-amt','c-tax-total')}<div class="divider"></div><div class="detail-row"><span class="dl">Staff assigned</span><span class="dv">${staffLabel} · $${combinedRate.toFixed(2)}/hr combined</span></div><div class="detail-row"><span class="dl">Estimated time</span><span class="dv">${fmtTime(adjHrs)}</span></div>${cleanerRows(laborDetails,adjHrs)}<div class="detail-row"><span class="dl">Labor cost</span><span class="dv">${fmt(laborCost)}</span></div><div class="detail-row"><span class="dl">Supplies</span><span class="dv">${fmt(supplies)}</span></div><div class="detail-row"><span class="dl">Total cost to you</span><span class="dv">${fmt(totalCost)}</span></div><div class="detail-row"><span class="dl">Your profit</span><span class="dv green" id="c-profit-row">${fmt(profit)} (${margin}% margin)</span></div><div class="detail-row"><span class="dl">Recommended frequency</span><span class="dv">${r.freq}</span></div>${r.cert?`<div class="detail-row"><span class="dl">Certification required</span><span class="dv red">${r.cert}</span></div>`:''}<div class="badges"><span class="badge badge-teal">${staffLabel}</span>${freqDisc>0?`<span class="badge" style="background:#E1F5EE;color:#0F6E56">${freqDisc}% discount</span>`:''}${r.cert?'<span class="badge badge-red">Certification required</span>':''}${isMin?'<span class="badge badge-amber">Minimum charge applied</span>':''}</div></div>${contractHtml}`;}
+<div class="divider"></div><div class="detail-row"><span class="dl">Calculated price</span><span class="dv green" style="font-size:14px">${fmt(totalPrice)}</span></div>${firstOn?`<div class="detail-row"><span class="dl">First visit (one time, +$30 and 1 hr)</span><span class="dv green">${fmt(dp+firstTime)} · ${fmtTime(adjHrs+firstHr)}</span></div>`:''}${buildEditPrice(dp,'onCommPriceOverride','resetCommPrice','c-price-override')}${buildTaxSection(dp,'c-tax-before','c-tax-amt','c-tax-total')}<div class="divider"></div><div class="detail-row"><span class="dl">Staff assigned</span><span class="dv">${staffLabel} · $${combinedRate.toFixed(2)}/hr combined</span></div><div class="detail-row"><span class="dl">Estimated time</span><span class="dv">${fmtTime(adjHrs)}</span></div>${cleanerRows(laborDetails,adjHrs)}<div class="detail-row"><span class="dl">Labor cost</span><span class="dv">${fmt(laborCost)}</span></div><div class="detail-row"><span class="dl">Supplies</span><span class="dv">${fmt(supplies)}</span></div><div class="detail-row"><span class="dl">Total cost to you</span><span class="dv">${fmt(totalCost)}</span></div><div class="detail-row"><span class="dl">Your profit</span><span class="dv green" id="c-profit-row">${fmt(profit)} (${margin}% margin)</span></div><div class="detail-row"><span class="dl">Recommended frequency</span><span class="dv">${r.freq}</span></div>${r.cert?`<div class="detail-row"><span class="dl">Certification required</span><span class="dv red">${r.cert}</span></div>`:''}<div class="badges"><span class="badge badge-teal">${staffLabel}</span>${freqDisc>0?`<span class="badge" style="background:#E1F5EE;color:#0F6E56">${freqDisc}% discount</span>`:''}${r.cert?'<span class="badge badge-red">Certification required</span>':''}${isMin?'<span class="badge badge-amber">Minimum charge applied</span>':''}</div></div>${contractHtml}`;}
 // ── SMALL EVENT ──
 const SE_EXTRAS=[{id:"se_attendant",label:"Event Setup Attendant",price:55,time:1.0},{id:"se_steward",label:"Event Steward",price:80,time:2.0},{id:"se_table",label:"Table Setup and Breakdown",price:15,time:0.33,qty:true},{id:"se_singleoven",label:"Single Oven Cleaning",price:50,time:1.0},{id:"se_supplies",label:"Cleaning Supplies",price:15,time:0}];
 let seAutoPrice=0,seManualPrice=null,seLastCost=0;
@@ -1273,6 +1569,7 @@ function updateSETax(){const dp=seManualPrice!==null?seManualPrice:seAutoPrice,t
 function buildSEExtras(){const grid=document.getElementById('se-extras-grid');grid.innerHTML='';SE_EXTRAS.forEach(e=>{const div=document.createElement('div');div.className='extra-item';div.id='se-item-'+e.id;if(e.qty){div.innerHTML=`<span class="extra-label">${e.label}</span><div style="display:flex;align-items:center;gap:5px;"><button onclick="seChangeQty('${e.id}',-1)" style="width:28px;height:28px;border-radius:50%;border:0.5px solid #D1D5DB;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button><span id="se-qty-${e.id}" style="min-width:20px;text-align:center;font-weight:600;font-size:13px;">0</span><button onclick="seChangeQty('${e.id}',1)" style="width:28px;height:28px;border-radius:50%;border:0.5px solid #D1D5DB;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button><span class="extra-price">$${e.price}/ea</span></div>`;}else{div.innerHTML=`<input type="checkbox" id="se-ex-${e.id}" onchange="calcSmallEvent()"><span class="extra-label">${e.label}</span><span class="extra-price">+$${e.price}</span>`;div.onclick=function(ev){if(ev.target.type!=='checkbox'){const cb=document.getElementById('se-ex-'+e.id);cb.checked=!cb.checked;calcSmallEvent();}div.classList.toggle('selected',document.getElementById('se-ex-'+e.id).checked);};}grid.appendChild(div);});}
 function seChangeQty(id,delta){const el=document.getElementById('se-qty-'+id),nv=Math.max(0,(parseInt(el.textContent)||0)+delta);el.textContent=nv;document.getElementById('se-item-'+id).classList.toggle('selected',nv>0);calcSmallEvent();}
 function resetSmallEventTab(){
+  {const cv=document.getElementById('se-calc-view');if(cv)cv.style.display='block';const pv=document.getElementById('se-prompts-view');if(pv)pv.style.display='none';document.querySelectorAll('#tab-smallevent .sub-tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));}
   const hrs=document.getElementById('se-hrs');if(hrs)hrs.value='2';
   const mins=document.getElementById('se-mins');if(mins)mins.value='0';
   const crew=document.getElementById('se-crew');if(crew)crew.value='1';
@@ -1295,6 +1592,7 @@ function updateMETax(){const dp=meManualPrice!==null?meManualPrice:meAutoPrice,t
 function buildMEExtras(){const grid=document.getElementById('me-extras-grid');grid.innerHTML='';ME_EXTRAS.forEach(e=>{const div=document.createElement('div');div.className='extra-item';div.id='me-item-'+e.id;if(e.qty){div.innerHTML=`<span class="extra-label">${e.label}</span><div style="display:flex;align-items:center;gap:5px;"><button onclick="meChangeQty('${e.id}',-1)" style="width:28px;height:28px;border-radius:50%;border:0.5px solid #D1D5DB;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button><span id="me-qty-${e.id}" style="min-width:20px;text-align:center;font-weight:600;font-size:13px;">0</span><button onclick="meChangeQty('${e.id}',1)" style="width:28px;height:28px;border-radius:50%;border:0.5px solid #D1D5DB;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button><span class="extra-price">$${e.price}/ea</span></div>`;}else{div.innerHTML=`<input type="checkbox" id="me-ex-${e.id}" onchange="calcMediumEvent()"><span class="extra-label">${e.label}</span><span class="extra-price">+$${e.price}</span>`;div.onclick=function(ev){if(ev.target.type!=='checkbox'){const cb=document.getElementById('me-ex-'+e.id);cb.checked=!cb.checked;calcMediumEvent();}div.classList.toggle('selected',document.getElementById('me-ex-'+e.id).checked);};}grid.appendChild(div);});}
 function meChangeQty(id,delta){const el=document.getElementById('me-qty-'+id),nv=Math.max(0,(parseInt(el.textContent)||0)+delta);el.textContent=nv;document.getElementById('me-item-'+id).classList.toggle('selected',nv>0);calcMediumEvent();}
 function resetMediumEventTab(){
+  {const cv=document.getElementById('me-calc-view');if(cv)cv.style.display='block';const pv=document.getElementById('me-prompts-view');if(pv)pv.style.display='none';document.querySelectorAll('#tab-mediumevent .sub-tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));}
   const crew=document.getElementById('me-crew');if(crew)crew.value='2';
   ['spaces','bathrefresh','multibath','pre','post','stewards'].forEach(k=>{const el=document.getElementById('me-'+k);if(el)el.value='0';});
   ME_EXTRAS.forEach(e=>{
@@ -1453,10 +1751,11 @@ let caAutoPrice=0,caManualPrice=null,caLastCost=0,caManualTime=null;
 function switchAptSvc(sv,btn){
   document.querySelectorAll('#tab-apartment .sub-tab-btn').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
-  const t=document.getElementById('apt-sub-turnover'),c=document.getElementById('apt-sub-common');
+  const t=document.getElementById('apt-sub-turnover'),c=document.getElementById('apt-sub-common'),p=document.getElementById('apt-sub-prompts');
   if(t)t.style.display=sv==='turnover'?'block':'none';
   if(c)c.style.display=sv==='common'?'block':'none';
-  if(sv==='turnover')calcAptUnits();else calcAptCA();
+  if(p)p.style.display=sv==='prompts'?'block':'none';
+  if(sv==='turnover')calcAptUnits();else if(sv==='common')calcAptCA();
 }
 function buildAptCAExtras(){
   const grid=document.getElementById('ca-extras-grid');if(!grid)return;grid.innerHTML='';
@@ -1521,7 +1820,7 @@ function calcAptCA(){
   const dp=caManualPrice!==null?caManualPrice:d.price;
   const taxAmt=dp*TAX,priceWithTax=dp+taxAmt;
   const profit=dp-totalCost,margin=dp>0?Math.round((profit/dp)*100):0;
-  const freqLabel={0:'One-time',10:'Monthly plan',20:'Weekly plan',22:'2x per week',25:'3x per week'}[d.freq]||'One-time';
+  const freqLabel={0:'One-time',10:'Monthly plan',20:'Bi-Weekly plan',22:'Weekly plan',25:'2x per week',30:'3x per week'}[d.freq]||'One-time';
   const paramRows=d.paramLines.map(l=>`<div class="detail-row"><span class="dl">${l.label} (${l.count})</span><span class="dv">${fmt(l.price)}</span></div>`).join('');
   const extRows=d.extLines.map(l=>`<div class="detail-row"><span class="dl">${l.label}${l.qty>1?' ('+l.qty+')':''}</span><span class="dv">+${fmt(l.price)}</span></div>`).join('');
   out.innerHTML=`<div class="result-grid"><div class="metric"><div class="metric-label">Common areas quote</div><div class="metric-val teal" id="ca-metric-quote">${fmtFull(dp)}</div><div class="metric-note" id="ca-metric-tax">+ $${taxAmt.toFixed(2)} tax = ${fmtFull(priceWithTax)}</div></div><div class="metric"><div class="metric-label">Est. duration</div><div class="metric-val">${fmtTime(duration)}${caManualTime!==null?' *':''}</div><div class="metric-note">${d.crew} cleaner${d.crew>1?'s':''}${caManualTime!==null?' · edited':''}</div></div><div class="metric"><div class="metric-label">Your profit</div><div class="metric-val ${margin>=40?'teal':'amber'}" id="ca-metric-profit">${fmt(profit)}</div><div class="metric-note" id="ca-metric-margin">${margin}% margin</div></div></div><div class="detail-card"><div class="detail-title">Common Areas · ${freqLabel}</div>${paramRows}${extRows?`<div class="divider"></div>${extRows}`:''}<div class="divider"></div><div class="detail-row"><span class="dl">Subtotal</span><span class="dv">${fmt(d.preTotal)}</span></div>${d.discAmt>0?`<div class="detail-row"><span class="dl">Frequency discount (${d.freq}%)</span><span class="dv">− ${fmt(d.discAmt)}</span></div>`:''}<div class="detail-row"><span class="dl">Calculated price</span><span class="dv green" style="font-size:14px">${fmt(d.price)}</span></div>${buildEditPrice(dp,'onCAPriceOverride','resetCAPrice','ca-price-override')}${buildTaxSection(dp,'ca-tax-before','ca-tax-amt','ca-tax-total')}<div class="divider"></div><div class="detail-row"><span class="dl">Estimated time (${d.crew} crew)${caManualTime!==null?' · edited':''}</span><span class="dv">${fmtTime(duration)}</span></div>${cleanerRows(laborDetails,d.duration)}<div class="detail-row"><span class="dl">Labor cost</span><span class="dv">${fmt(laborCost)}</span></div><div class="detail-row"><span class="dl">Supplies</span><span class="dv">${fmt(supplies)}</span></div><div class="detail-row"><span class="dl">Total cost to you</span><span class="dv">${fmt(totalCost)}</span></div><div class="detail-row"><span class="dl">Your profit</span><span class="dv green" id="ca-profit-row">${fmt(profit)} (${margin}% margin)</span></div><div class="badges"><span class="badge badge-teal">${freqLabel}</span>${d.freq>0?`<span class="badge" style="background:#E1F5EE;color:#0F6E56">${d.freq}% discount</span>`:''}${margin<30?'<span class="badge badge-red">Low margin — review pricing</span>':''}</div></div>`;
@@ -1543,7 +1842,7 @@ function generateCAMessage(){
   const name=((document.getElementById('ca-msg-name')||{value:''}).value||'').trim();
   const zip=((document.getElementById('ca-msg-zip')||{value:''}).value||'').trim();
   const dp=caManualPrice!==null?caManualPrice:d.price;
-  const freqWord={0:'one-time',10:'monthly',20:'weekly',22:'twice a week',25:'three times a week'}[d.freq]||'one-time';
+  const freqWord={0:'one-time',10:'monthly',20:'every two weeks',22:'weekly',25:'twice a week',30:'three times a week'}[d.freq]||'one-time';
   let msg=`Thank you for reaching out to Bee Pristine!\n \n`;
   msg+=name?`We would be glad to keep the common areas at ${name} clean. Here is your estimate.\n \n`:`We would be glad to keep your common areas clean. Here is your estimate.\n \n`;
   msg+=`Service: Standard Regular Cleaning of your shared spaces, ${freqWord}.\n \n`;
