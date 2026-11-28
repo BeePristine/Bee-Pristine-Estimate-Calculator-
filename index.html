@@ -381,11 +381,14 @@ Are there any major call outs?</textarea>
           <option value="office">Standard Office</option>
           <option value="medical">Medical Office</option>
           <option value="dental">Dental Office</option>
+          <option value="vet">Veterinary Clinic / Animal Hospital</option>
+          <option value="senior">Senior Living / Assisted Living</option>
           <option value="retail">Retail Store</option>
           <option value="restaurant">Restaurant / Café</option>
           <option value="gym">Gym / Fitness Center</option>
           <option value="event">Event Venue</option>
-          <option value="warehouse">Warehouse/Showroom</option>
+          <option value="dealership">Auto Dealership / Showroom</option>
+          <option value="warehouse">Warehouse / Distribution</option>
           <option value="school_lab">School / University Lab ⚠️</option>
           <option value="med_lab">Medical / Research Lab ⚠️</option>
           <option value="chem_lab">Industrial / Chemical Lab ⚠️⚠️</option>
@@ -1409,7 +1412,7 @@ function calcHome(){
   ${margin<30?'<div class="warning-box">⚠️ Margin is below 30%. Consider adjusting your pricing or crew size.</div>':''}`;
 }
 // ── COMMERCIAL CALCULATOR ──
-const C_RATES={office:{regular:.15,deep:.25,quarterly:.22,min:{regular:150,deep:250,quarterly:220},freq:"Weekly / Biweekly",cert:false},medical:{regular:.25,deep:.40,quarterly:.35,min:{regular:200,deep:350,quarterly:300},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},dental:{regular:.27,deep:.44,quarterly:.38,min:{regular:200,deep:350,quarterly:300},freq:"Daily / Weekly",cert:false},retail:{regular:.15,deep:.25,quarterly:.22,min:{regular:150,deep:250,quarterly:220},freq:"Daily / Weekly",cert:false},restaurant:{regular:.20,deep:.32,quarterly:.28,min:{regular:175,deep:300,quarterly:260},freq:"Daily",cert:false},gym:{regular:.18,deep:.28,quarterly:.25,min:{regular:175,deep:275,quarterly:240},freq:"Daily / Weekly",cert:false},event:{regular:.20,deep:.32,quarterly:.28,min:{regular:200,deep:300,quarterly:260},freq:"Per event",cert:false},warehouse:{regular:.13,deep:.21,quarterly:.18,min:{regular:150,deep:200,quarterly:180},freq:"Weekly / Monthly",cert:false},school_lab:{regular:.28,deep:.45,quarterly:.38,min:{regular:250,deep:400,quarterly:340},freq:"Weekly",cert:"OSHA 10 required"},med_lab:{regular:.38,deep:.60,quarterly:.52,min:{regular:350,deep:550,quarterly:470},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},chem_lab:{regular:.50,deep:.75,quarterly:.65,min:{regular:450,deep:700,quarterly:600},freq:"Weekly",cert:"OSHA 10 + HAZMAT Awareness required"}};
+const C_RATES={office:{regular:.15,deep:.25,quarterly:.22,min:{regular:150,deep:250,quarterly:220},freq:"Weekly / Biweekly",cert:false},medical:{regular:.25,deep:.40,quarterly:.35,min:{regular:200,deep:350,quarterly:300},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},dental:{regular:.27,deep:.44,quarterly:.38,min:{regular:200,deep:350,quarterly:300},freq:"Daily / Weekly",cert:false},vet:{regular:.28,deep:.45,quarterly:.38,min:{regular:250,deep:400,quarterly:350},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},senior:{regular:.16,deep:.28,quarterly:.24,min:{regular:300,deep:450,quarterly:400},freq:"Daily",cert:"OSHA 10 + Bloodborne Pathogen required"},dealership:{regular:.14,deep:.24,quarterly:.20,min:{regular:200,deep:300,quarterly:260},freq:"Nightly / Weekly",cert:false},retail:{regular:.15,deep:.25,quarterly:.22,min:{regular:150,deep:250,quarterly:220},freq:"Daily / Weekly",cert:false},restaurant:{regular:.20,deep:.32,quarterly:.28,min:{regular:175,deep:300,quarterly:260},freq:"Daily",cert:false},gym:{regular:.18,deep:.28,quarterly:.25,min:{regular:175,deep:275,quarterly:240},freq:"Daily / Weekly",cert:false},event:{regular:.20,deep:.32,quarterly:.28,min:{regular:200,deep:300,quarterly:260},freq:"Per event",cert:false},warehouse:{regular:.13,deep:.21,quarterly:.18,min:{regular:150,deep:200,quarterly:180},freq:"Weekly / Monthly",cert:false},school_lab:{regular:.28,deep:.45,quarterly:.38,min:{regular:250,deep:400,quarterly:340},freq:"Weekly",cert:"OSHA 10 required"},med_lab:{regular:.38,deep:.60,quarterly:.52,min:{regular:350,deep:550,quarterly:470},freq:"Daily / Weekly",cert:"OSHA 10 + Bloodborne Pathogen required"},chem_lab:{regular:.50,deep:.75,quarterly:.65,min:{regular:450,deep:700,quarterly:600},freq:"Weekly",cert:"OSHA 10 + HAZMAT Awareness required"}};
 const C_TIME={regular:{1:2.5,2:1.5,3:1.0},deep:{1:4.5,2:2.8,3:1.9},quarterly:{1:3.5,2:2.2,3:1.5}};
 const VISITS_PM={10:1,20:2,22:4,25:8,30:12};
 const FREQ_SHORT={10:"monthly",20:"biweekly",22:"weekly",25:"2x/week",30:"3x/week"};
